@@ -10,7 +10,7 @@
       "url": "https://github.com/iax7/timers",
       "provider": "github",
       "link_mode": "web",
-      "revision": "6731425ab6bb084d41f571c06b092429b6f9f8c6"
+      "revision": "c42978e5ab9ed879f04c8111f0738ad13d654fb4"
     }
   },
   "components": [
@@ -51,7 +51,10 @@
       "sublabel": "lista y formulario",
       "pos": [180, 200],
       "size": [170, 64],
-      "sources": [{ "path": "src/views/HomeView.vue", "line": 16, "end_line": 44 }]
+      "sources": [
+        { "path": "src/views/HomeView.vue", "line": 18, "end_line": 51, "label": "lista, CRUD y borrado" },
+        { "path": "src/components/ConfirmDialog.vue", "line": 1, "end_line": 24, "label": "confirmación de borrado" }
+      ]
     },
     {
       "id": "timer",
@@ -162,7 +165,8 @@
         "Vite genera la PWA con Workbox y autoUpdate",
         "Vue Router resuelve /, /timer/:id, /settings y /import",
         "Timer, Settings e Import se cargan con lazy import",
-        "InstallPrompt ofrece instalar solo en la portada"
+        "InstallPrompt ofrece instalar solo en la portada",
+        "Eliminar un protocolo se confirma en un modal"
       ]
     },
     {
