@@ -9,7 +9,9 @@ pnpm dev          # dev server with HMR (Vite)
 pnpm build        # type-check + production build
 pnpm type-check   # vue-tsc only, no emit — fastest correctness check
 pnpm lint         # oxlint + eslint with auto-fix
-pnpm format       # prettier --write over src/
+pnpm lint:check   # same, no auto-fix (CI)
+pnpm format       # prettier --write over the repo
+pnpm format:check # prettier --check (CI)
 pnpm test:unit    # Vitest
 ```
 
@@ -46,12 +48,12 @@ Store actions: `addProtocol`, `removeProtocol`, `updateProtocol`, `resetToDefaul
 
 ### Routing
 
-| Path | View | Purpose |
-| --- | --- | --- |
-| `/` | `HomeView` | Protocol grid + create/edit form |
-| `/timer/:id` | `TimerView` | Active timer for a protocol |
-| `/settings` | `SettingsView` | Data sync + build info |
-| `/import?id=X` | `ImportView` | Preview-and-confirm restore from paste ID |
+| Path           | View           | Purpose                                   |
+| -------------- | -------------- | ----------------------------------------- |
+| `/`            | `HomeView`     | Protocol grid + create/edit form          |
+| `/timer/:id`   | `TimerView`    | Active timer for a protocol               |
+| `/settings`    | `SettingsView` | Data sync + build info                    |
+| `/import?id=X` | `ImportView`   | Preview-and-confirm restore from paste ID |
 
 `TimerView`, `SettingsView`, and `ImportView` are lazy-loaded. All back navigation uses `router.push('/')` (not `router.back()`) so direct URL access always returns home.
 

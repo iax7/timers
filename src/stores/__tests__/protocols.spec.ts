@@ -103,9 +103,7 @@ describe('useProtocolsStore', () => {
       const store = useProtocolsStore()
       store.addProtocol(mockProtocol)
       await nextTick()
-      const stored: Protocol[] = JSON.parse(
-        localStorage.getItem('interval-timer-data') ?? '[]',
-      )
+      const stored: Protocol[] = JSON.parse(localStorage.getItem('interval-timer-data') ?? '[]')
       expect(stored.some((p) => p.id === 'test-1')).toBe(true)
     })
 
@@ -114,9 +112,7 @@ describe('useProtocolsStore', () => {
       store.addProtocol(mockProtocol)
       store.removeProtocol('test-1')
       await nextTick()
-      const stored: Protocol[] = JSON.parse(
-        localStorage.getItem('interval-timer-data') ?? '[]',
-      )
+      const stored: Protocol[] = JSON.parse(localStorage.getItem('interval-timer-data') ?? '[]')
       expect(stored.some((p) => p.id === 'test-1')).toBe(false)
     })
   })

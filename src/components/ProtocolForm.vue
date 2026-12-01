@@ -22,8 +22,9 @@ const form = reactive({
   sets: props.protocol?.sets ?? 8,
   prepTime: props.protocol?.prepTime ?? 10,
   restBetweenSets: props.protocol?.restBetweenSets ?? 10,
-  intervals: (props.protocol?.intervals.map((i) => ({ _uid: crypto.randomUUID(), ...i })) ??
-    [{ _uid: crypto.randomUUID(), label: '', duration: 20 }]) as FormInterval[],
+  intervals: (props.protocol?.intervals.map((i) => ({ _uid: crypto.randomUUID(), ...i })) ?? [
+    { _uid: crypto.randomUUID(), label: '', duration: 20 },
+  ]) as FormInterval[],
 })
 
 const isValid = computed(
@@ -51,8 +52,9 @@ watch(
     form.sets = p?.sets ?? 8
     form.prepTime = p?.prepTime ?? 10
     form.restBetweenSets = p?.restBetweenSets ?? 10
-    form.intervals = p?.intervals.map((i) => ({ _uid: crypto.randomUUID(), ...i })) ??
-      [{ _uid: crypto.randomUUID(), label: '', duration: 20 }]
+    form.intervals = p?.intervals.map((i) => ({ _uid: crypto.randomUUID(), ...i })) ?? [
+      { _uid: crypto.randomUUID(), label: '', duration: 20 },
+    ]
   },
 )
 
@@ -73,7 +75,12 @@ function handleSave() {
 
 <template>
   <div class="modal-backdrop" @click.self="emit('cancel')">
-    <div class="modal-sheet" role="dialog" aria-modal="true" :aria-label="isEditing ? 'Edit timer' : 'New timer'">
+    <div
+      class="modal-sheet"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="isEditing ? 'Edit timer' : 'New timer'"
+    >
       <div class="sheet-handle" />
 
       <div class="sheet-header">
@@ -267,7 +274,9 @@ function handleSave() {
   cursor: pointer;
   line-height: 1;
   padding: 0 0.25rem;
-  transition: color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    color 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .sheet-close:hover {
@@ -384,7 +393,10 @@ function handleSave() {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: color 0.18s ease-out, border-color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    transform 0.15s ease-out;
   line-height: 1;
 }
 
@@ -408,7 +420,10 @@ function handleSave() {
   letter-spacing: 0.06em;
   cursor: pointer;
   width: 100%;
-  transition: border-color 0.18s ease-out, color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    border-color 0.18s ease-out,
+    color 0.18s ease-out,
+    transform 0.15s ease-out;
   text-align: center;
 }
 
@@ -436,7 +451,12 @@ function handleSave() {
   text-transform: uppercase;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background 0.18s ease-out, color 0.18s ease-out, border-color 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .btn--ghost {

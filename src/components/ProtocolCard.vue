@@ -14,7 +14,9 @@ onUnmounted(() => clearTimeout(cancelTimer))
 
 function requestDelete() {
   confirming.value = true
-  cancelTimer = setTimeout(() => { confirming.value = false }, 3000)
+  cancelTimer = setTimeout(() => {
+    confirming.value = false
+  }, 3000)
 }
 
 function confirmDelete() {
@@ -41,9 +43,7 @@ function formatTime(seconds: number): string {
   return s > 0 ? `${m}:${String(s).padStart(2, '0')}` : `${m}:00`
 }
 
-const intervalSum = computed(() =>
-  props.protocol.intervals.reduce((acc, i) => acc + i.duration, 0),
-)
+const intervalSum = computed(() => props.protocol.intervals.reduce((acc, i) => acc + i.duration, 0))
 
 const totalDuration = computed(() => {
   const { prepTime, sets, restBetweenSets } = props.protocol
@@ -54,7 +54,15 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
 </script>
 
 <template>
-  <article class="card" :style="{ '--card-accent': intervalColor(0) }" @click="emit('select')" role="button" tabindex="0" @keydown.enter="emit('select')" @keydown.space.prevent="emit('select')">
+  <article
+    class="card"
+    :style="{ '--card-accent': intervalColor(0) }"
+    @click="emit('select')"
+    role="button"
+    tabindex="0"
+    @keydown.enter="emit('select')"
+    @keydown.space.prevent="emit('select')"
+  >
     <div class="card-top">
       <div class="card-header">
         <h2 class="card-name">{{ protocol.name }}</h2>
@@ -80,11 +88,7 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
     </div>
 
     <div class="card-intervals">
-      <div
-        v-for="(interval, i) in protocol.intervals"
-        :key="i"
-        class="card-interval-row"
-      >
+      <div v-for="(interval, i) in protocol.intervals" :key="i" class="card-interval-row">
         <span class="card-interval-dot" :style="{ background: intervalColor(i) }" />
         <span class="card-interval-label">{{ interval.label }}</span>
         <span class="card-interval-duration">{{ formatTime(interval.duration) }}</span>
@@ -119,7 +123,9 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
         <Transition name="confirm">
           <div v-if="confirming" class="card-confirm">
             <span class="card-confirm-text">Delete?</span>
-            <button class="card-confirm-btn card-confirm-btn--yes" @click="confirmDelete">Yes</button>
+            <button class="card-confirm-btn card-confirm-btn--yes" @click="confirmDelete">
+              Yes
+            </button>
             <button class="card-confirm-btn card-confirm-btn--no" @click="cancelDelete">No</button>
           </div>
           <button v-else class="card-delete" @click="requestDelete">
@@ -142,7 +148,10 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
   cursor: pointer;
 }
 
@@ -201,7 +210,11 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  transition: color 0.18s ease-out, border-color 0.18s ease-out, background 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    background 0.18s ease-out,
+    transform 0.15s ease-out;
   line-height: 1.4;
 }
 
@@ -245,7 +258,10 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
   border: 1px solid;
   cursor: pointer;
   background: transparent;
-  transition: background 0.18s ease-out, color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    color 0.18s ease-out,
+    transform 0.15s ease-out;
   line-height: 1.4;
 }
 

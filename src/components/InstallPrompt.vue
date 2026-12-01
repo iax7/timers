@@ -38,7 +38,10 @@ onMounted(() => {
   isIOS.value = /iphone|ipad|ipod/i.test(ua) && !('MSStream' in window)
 
   // Already installed as standalone
-  if (window.matchMedia('(display-mode: standalone)').matches || ('standalone' in navigator && (navigator as { standalone?: boolean }).standalone)) {
+  if (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    ('standalone' in navigator && (navigator as { standalone?: boolean }).standalone)
+  ) {
     isInstalled.value = true
     return
   }

@@ -53,7 +53,11 @@ function handleSelect(id: string) {
           <span class="site-logo-text">INTERVAL<span class="site-logo-accent">TIMER</span></span>
         </div>
         <div class="header-actions">
-          <button class="header-btn header-btn--ghost" @click="router.replace('/settings')" aria-label="Settings">
+          <button
+            class="header-btn header-btn--ghost"
+            @click="router.replace('/settings')"
+            aria-label="Settings"
+          >
             <IconSettings />
           </button>
           <button class="header-btn header-btn--new-timer" @click="showForm = true">
@@ -70,8 +74,12 @@ function handleSelect(id: string) {
         <h2 class="empty-title">No timers yet</h2>
         <p class="empty-desc">Create your first workout timer or restore the built-in protocols.</p>
         <div class="empty-actions">
-          <button class="btn-empty btn-empty--primary" @click="showForm = true">+ Create Timer</button>
-          <button class="btn-empty btn-empty--ghost" @click="store.resetToDefaults()">↺ Reload defaults</button>
+          <button class="btn-empty btn-empty--primary" @click="showForm = true">
+            + Create Timer
+          </button>
+          <button class="btn-empty btn-empty--ghost" @click="store.resetToDefaults()">
+            ↺ Reload defaults
+          </button>
         </div>
       </div>
 
@@ -164,7 +172,10 @@ function handleSelect(id: string) {
   font-weight: 800;
   letter-spacing: 0.08em;
   cursor: pointer;
-  transition: background 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .header-btn svg {
@@ -258,8 +269,15 @@ function handleSelect(id: string) {
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
 .empty-title {
@@ -299,7 +317,11 @@ function handleSelect(id: string) {
   letter-spacing: 0.08em;
   cursor: pointer;
   border: 1px solid;
-  transition: background 0.18s ease-out, color 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    color 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    transform 0.15s ease-out;
   background: transparent;
 }
 
@@ -340,7 +362,9 @@ function handleSelect(id: string) {
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent);
-  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.18s ease-out;
   z-index: 20;
   display: flex;
   align-items: center;

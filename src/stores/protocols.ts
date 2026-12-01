@@ -10,11 +10,13 @@ export function parseProtocols(json: string): Protocol[] {
   if (!Array.isArray(data)) throw new Error('Expected an array of protocols')
   data.forEach((p, i) => {
     if (
-      typeof p !== 'object' || p === null ||
+      typeof p !== 'object' ||
+      p === null ||
       typeof (p as Record<string, unknown>).id !== 'string' ||
       typeof (p as Record<string, unknown>).name !== 'string' ||
       !Array.isArray((p as Record<string, unknown>).intervals)
-    ) throw new Error(`Invalid protocol at index ${i}`)
+    )
+      throw new Error(`Invalid protocol at index ${i}`)
   })
   return data as Protocol[]
 }
@@ -57,5 +59,12 @@ export const useProtocolsStore = defineStore('protocols', () => {
     protocols.value = raw ? parseProtocols(raw) : [...defaultProtocols]
   }
 
-  return { protocols, addProtocol, removeProtocol, updateProtocol, resetToDefaults, loadFromStorage }
+  return {
+    protocols,
+    addProtocol,
+    removeProtocol,
+    updateProtocol,
+    resetToDefaults,
+    loadFromStorage,
+  }
 })

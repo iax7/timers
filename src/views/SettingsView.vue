@@ -49,14 +49,16 @@ const restoreState = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
 const clipboardState = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
 const errorMsg = ref('')
 const copied = ref(false)
-const buildDate = new Date(__BUILD_DATE__).toLocaleString('sv-SE', {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-}).replace(',', '')
+const buildDate = new Date(__BUILD_DATE__)
+  .toLocaleString('sv-SE', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
+  .replace(',', '')
 const buildSha = __BUILD_SHA__
 
 const shareUrl = computed(() => {
@@ -84,7 +86,9 @@ async function copyShareUrl() {
   if (!shareUrl.value) return
   await navigator.clipboard.writeText(shareUrl.value)
   copied.value = true
-  setTimeout(() => { copied.value = false }, 2000)
+  setTimeout(() => {
+    copied.value = false
+  }, 2000)
 }
 
 async function uploadData() {
@@ -200,9 +204,15 @@ async function importFromClipboard() {
           <div class="card-row">
             <div class="card-info">
               <span class="card-label">Backup to cloud</span>
-              <span class="card-desc">Saves a copy of your timers to dpaste.com and stores the link.</span>
+              <span class="card-desc"
+                >Saves a copy of your timers to dpaste.com and stores the link.</span
+              >
             </div>
-            <button class="action-btn action-btn--primary" :disabled="uploadState === 'loading'" @click="uploadData">
+            <button
+              class="action-btn action-btn--primary"
+              :disabled="uploadState === 'loading'"
+              @click="uploadData"
+            >
               {{ uploadState === 'loading' ? 'Uploading…' : 'Upload' }}
             </button>
           </div>
@@ -214,7 +224,10 @@ async function importFromClipboard() {
           </Transition>
 
           <div v-if="backupDate" class="card-row">
-            <span class="card-desc">Last backup: <span class="card-text-mono">{{ new Date(backupDate).toLocaleString() }}</span></span>
+            <span class="card-desc"
+              >Last backup:
+              <span class="card-text-mono">{{ new Date(backupDate).toLocaleString() }}</span></span
+            >
           </div>
 
           <hr class="card-divider" />
@@ -224,16 +237,23 @@ async function importFromClipboard() {
               <span class="card-label">Restore from URL</span>
               <div v-if="savedUrl" class="url-row">
                 <span class="card-url">{{ savedUrl }}</span>
-                <button class="copy-btn" :class="{ 'copy-btn--ok': copied }" @click="copyShareUrl"
-                  :aria-label="copied ? 'Copied' : 'Copy share link'">
+                <button
+                  class="copy-btn"
+                  :class="{ 'copy-btn--ok': copied }"
+                  @click="copyShareUrl"
+                  :aria-label="copied ? 'Copied' : 'Copy share link'"
+                >
                   <IconCopy v-if="!copied" />
                   <IconCheck v-else />
                 </button>
               </div>
               <span v-else class="card-desc card-desc--muted">No URL saved yet.</span>
             </div>
-            <button class="action-btn action-btn--ghost" :disabled="!savedUrl || restoreState === 'loading'"
-              @click="restoreData">
+            <button
+              class="action-btn action-btn--ghost"
+              :disabled="!savedUrl || restoreState === 'loading'"
+              @click="restoreData"
+            >
               {{ restoreState === 'loading' ? 'Restoring…' : 'Restore' }}
             </button>
           </div>
@@ -251,8 +271,11 @@ async function importFromClipboard() {
               <span class="card-label">Import from clipboard</span>
               <span class="card-desc">Paste a dpaste URL or share link from your clipboard.</span>
             </div>
-            <button class="action-btn action-btn--ghost" :disabled="clipboardState === 'loading'"
-              @click="importFromClipboard">
+            <button
+              class="action-btn action-btn--ghost"
+              :disabled="clipboardState === 'loading'"
+              @click="importFromClipboard"
+            >
               {{ clipboardState === 'loading' ? 'Importing…' : 'Import' }}
             </button>
           </div>
@@ -279,8 +302,13 @@ async function importFromClipboard() {
             </div>
           </div>
           <div class="theme-grid">
-            <button v-for="theme in themes" :key="theme.id" class="theme-btn"
-              :class="{ 'theme-btn--active': audioTheme.themeId === theme.id }" @click="selectTheme(theme.id)">
+            <button
+              v-for="theme in themes"
+              :key="theme.id"
+              class="theme-btn"
+              :class="{ 'theme-btn--active': audioTheme.themeId === theme.id }"
+              @click="selectTheme(theme.id)"
+            >
               <span class="theme-btn-name">{{ theme.name }}</span>
               <span class="theme-btn-desc">{{ theme.description }}</span>
             </button>
@@ -354,7 +382,11 @@ async function importFromClipboard() {
   letter-spacing: 0.06em;
   cursor: pointer;
   padding: 0.4rem 0.85rem;
-  transition: background 0.18s ease-out, border-color 0.18s ease-out, color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    border-color 0.18s ease-out,
+    color 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .back-btn svg {
@@ -476,7 +508,11 @@ async function importFromClipboard() {
   border-radius: 6px;
   color: var(--text-muted);
   cursor: pointer;
-  transition: color 0.18s ease-out, border-color 0.18s ease-out, background 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    background 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .copy-btn svg {
@@ -505,7 +541,12 @@ async function importFromClipboard() {
   letter-spacing: 0.07em;
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.18s ease-out, color 0.18s ease-out, border-color 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    transform 0.15s ease-out;
   border: 1px solid;
 }
 
@@ -594,7 +635,11 @@ async function importFromClipboard() {
   color: var(--text-dim);
   cursor: pointer;
   text-align: left;
-  transition: background 0.18s ease-out, border-color 0.18s ease-out, color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    border-color 0.18s ease-out,
+    color 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .theme-btn:hover {
@@ -666,7 +711,11 @@ async function importFromClipboard() {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background 0.18s ease-out, border-color 0.18s ease-out, color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    border-color 0.18s ease-out,
+    color 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .preview-btn:hover {

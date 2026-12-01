@@ -30,6 +30,8 @@ jobs:
           cache: pnpm
 
       - run: pnpm install
+      - run: pnpm lint:check
+      - run: pnpm format:check
       - run: pnpm build
 
       - uses: actions/upload-pages-artifact@v3

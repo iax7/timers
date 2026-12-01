@@ -2,23 +2,23 @@
 
 /* ─── Design Tokens ──────────────────────────────── */
 :root {
-  --bg:           #0c0c14;
-  --bg-card:      #111120;
-  --bg-sheet:     #13131f;
-  --bg-input:     #0a0a14;
+  --bg: #0c0c14;
+  --bg-card: #111120;
+  --bg-sheet: #13131f;
+  --bg-input: #0a0a14;
 
-  --accent:        #1aff7a;
-  --accent-hover:  #4fffaa;
-  --accent-on:     #050a07;
-  --accent-red:    #ff3a5c;
-  --accent-blue:   #00c8ff;
+  --accent: #1aff7a;
+  --accent-hover: #4fffaa;
+  --accent-on: #050a07;
+  --accent-red: #ff3a5c;
+  --accent-blue: #00c8ff;
   --accent-orange: #ff7a1a;
 
-  --text:         #eeeef5;
-  --text-dim:     #9090c0;
-  --text-muted:   #50508a;
+  --text: #eeeef5;
+  --text-dim: #9090c0;
+  --text-muted: #50508a;
 
-  --border:       rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.06);
   --border-bright: rgba(255, 255, 255, 0.14);
 }
 

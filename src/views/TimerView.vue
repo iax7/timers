@@ -54,7 +54,12 @@ function releaseWakeLock() {
 }
 
 async function handleVisibilityChange() {
-  if (document.visibilityState === 'visible' && isStarted.value && !isPaused.value && phase.value !== 'complete') {
+  if (
+    document.visibilityState === 'visible' &&
+    isStarted.value &&
+    !isPaused.value &&
+    phase.value !== 'complete'
+  ) {
     await acquireWakeLock()
   }
 }
@@ -71,7 +76,11 @@ function launchConfetti() {
   const opts = { particleCount: 80, spread: 70, colors: CONF_COLORS }
   confetti({ ...opts, origin: { x: 0.2, y: 0.6 }, angle: 60 })
   confetti({ ...opts, origin: { x: 0.8, y: 0.6 }, angle: 120 })
-  setTimeout(() => confetti({ particleCount: 60, spread: 100, colors: CONF_COLORS, origin: { x: 0.5, y: 0.3 } }), 300)
+  setTimeout(
+    () =>
+      confetti({ particleCount: 60, spread: 100, colors: CONF_COLORS, origin: { x: 0.5, y: 0.3 } }),
+    300,
+  )
 }
 
 // ─── Phase metadata ───────────────────────────────────────
@@ -117,9 +126,7 @@ const ringProgress = computed(() => {
 const ringDashoffset = computed(() => CIRCUMFERENCE * ringProgress.value)
 
 // ─── Display time ─────────────────────────────────────────
-const phaseRemainingMs = computed(() =>
-  Math.max(0, currentPhaseDurationMs.value - elapsed.value),
-)
+const phaseRemainingMs = computed(() => Math.max(0, currentPhaseDurationMs.value - elapsed.value))
 
 const displayTime = computed(() => {
   const totalSec = Math.ceil(phaseRemainingMs.value / 1000)
@@ -334,7 +341,9 @@ onUnmounted(() => {
         <div class="ring-wrapper">
           <div
             class="ring-glow"
-            :style="{ background: `radial-gradient(circle, ${currentPhaseColor}22 0%, transparent 70%)` }"
+            :style="{
+              background: `radial-gradient(circle, ${currentPhaseColor}22 0%, transparent 70%)`,
+            }"
           />
           <svg
             class="ring-svg"
@@ -378,10 +387,20 @@ onUnmounted(() => {
             v-for="n in protocol.sets"
             :key="n"
             class="set-dot"
-            :class="[`set-dot--${setStatus(n)}`, { 'set-dot--pulsing': setStatus(n) === 'active' && isStarted && !isPaused }]"
-            :style="setStatus(n) === 'active'
-            ? { borderColor: currentPhaseColor, color: currentPhaseColor, '--pulse-color': currentPhaseColor, '--set-progress': setProgress }
-            : {}"
+            :class="[
+              `set-dot--${setStatus(n)}`,
+              { 'set-dot--pulsing': setStatus(n) === 'active' && isStarted && !isPaused },
+            ]"
+            :style="
+              setStatus(n) === 'active'
+                ? {
+                    borderColor: currentPhaseColor,
+                    color: currentPhaseColor,
+                    '--pulse-color': currentPhaseColor,
+                    '--set-progress': setProgress,
+                  }
+                : {}
+            "
           >
             <IconCheck v-if="setStatus(n) === 'done'" class="check-icon" />
             <span v-else>{{ n }}</span>
@@ -488,7 +507,11 @@ onUnmounted(() => {
   letter-spacing: 0.06em;
   cursor: pointer;
   padding: 0.4rem 0.85rem;
-  transition: background 0.18s ease-out, border-color 0.18s ease-out, color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    border-color 0.18s ease-out,
+    color 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .back-btn svg {
@@ -566,7 +589,9 @@ onUnmounted(() => {
 }
 
 .ring-progress {
-  transition: stroke 0.4s ease, stroke-dashoffset 0.05s linear;
+  transition:
+    stroke 0.4s ease,
+    stroke-dashoffset 0.05s linear;
 }
 
 /* Center of ring */
@@ -633,7 +658,8 @@ onUnmounted(() => {
   background: conic-gradient(
     from 0deg,
     color-mix(in srgb, var(--pulse-color, var(--accent)) 20%, transparent) 0deg,
-    color-mix(in srgb, var(--pulse-color, var(--accent)) 20%, transparent) calc(var(--set-progress, 0) * 360deg),
+    color-mix(in srgb, var(--pulse-color, var(--accent)) 20%, transparent)
+      calc(var(--set-progress, 0) * 360deg),
     transparent calc(var(--set-progress, 0) * 360deg)
   );
 }
@@ -643,8 +669,13 @@ onUnmounted(() => {
 }
 
 @keyframes dot-pulse {
-  0%, 100% { box-shadow: 0 0 4px 0 var(--pulse-color, #1aff7a); }
-  50%       { box-shadow: 0 0 18px 6px var(--pulse-color, #1aff7a); }
+  0%,
+  100% {
+    box-shadow: 0 0 4px 0 var(--pulse-color, #1aff7a);
+  }
+  50% {
+    box-shadow: 0 0 18px 6px var(--pulse-color, #1aff7a);
+  }
 }
 
 .set-dot--upcoming {
@@ -716,14 +747,19 @@ onUnmounted(() => {
   font-weight: 800;
   letter-spacing: 0.16em;
   cursor: pointer;
-  transition: background 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    background 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
-.start-btn:hover  {
+.start-btn:hover {
   background: var(--accent-hover);
   box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent);
 }
-.start-btn:active { transform: scale(0.98); }
+.start-btn:active {
+  transform: scale(0.98);
+}
 
 /* Controls */
 .controls {
@@ -749,7 +785,12 @@ onUnmounted(() => {
   font-weight: 700;
   letter-spacing: 0.12em;
   cursor: pointer;
-  transition: border-color 0.18s ease-out, color 0.18s ease-out, background 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    border-color 0.18s ease-out,
+    color 0.18s ease-out,
+    background 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .pause-btn:hover {
@@ -804,7 +845,10 @@ onUnmounted(() => {
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   cursor: pointer;
-  transition: border-color 0.18s ease-out, color 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    border-color 0.18s ease-out,
+    color 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .not-found-btn:hover {

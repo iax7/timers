@@ -23,7 +23,7 @@ const currentCount = computed(() => store.protocols.length)
 
 onMounted(async () => {
   const raw = route.query.id
-  const id = Array.isArray(raw) ? raw[0] : raw ?? undefined
+  const id = Array.isArray(raw) ? raw[0] : (raw ?? undefined)
   if (!id) {
     errorMsg.value = 'No import ID provided.'
     status.value = 'error'
@@ -68,16 +68,16 @@ function cancelImport() {
     <div v-else-if="status === 'preview'" class="state state--preview">
       <h2 class="preview-title">Review import</h2>
       <p class="preview-sub">
-        {{ incoming.length }} timer{{ incoming.length === 1 ? '' : 's' }} ready to import.
-        This will replace your {{ currentCount }} current timer{{ currentCount === 1 ? '' : 's' }}.
+        {{ incoming.length }} timer{{ incoming.length === 1 ? '' : 's' }} ready to import. This will
+        replace your {{ currentCount }} current timer{{ currentCount === 1 ? '' : 's' }}.
       </p>
       <ul class="preview-list">
         <li v-for="(p, i) in incoming" :key="p.id" class="preview-item">
           <span class="preview-index">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="preview-name">{{ p.name || 'Untitled' }}</span>
           <span class="preview-meta">
-            {{ p.intervals.length }} interval{{ p.intervals.length === 1 ? '' : 's' }}
-            · {{ p.sets }} set{{ p.sets === 1 ? '' : 's' }}
+            {{ p.intervals.length }} interval{{ p.intervals.length === 1 ? '' : 's' }} ·
+            {{ p.sets }} set{{ p.sets === 1 ? '' : 's' }}
           </span>
         </li>
       </ul>
@@ -90,7 +90,9 @@ function cancelImport() {
       <span class="success-icon" aria-hidden="true">
         <IconCheck />
       </span>
-      <p class="state-text state-text--ok">Imported {{ importedCount }} timer{{ importedCount === 1 ? '' : 's' }}</p>
+      <p class="state-text state-text--ok">
+        Imported {{ importedCount }} timer{{ importedCount === 1 ? '' : 's' }}
+      </p>
       <button class="back-btn back-btn--primary" @click="router.replace('/')">Continue</button>
     </div>
     <div v-else class="state">
@@ -206,8 +208,12 @@ function cancelImport() {
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .state-text {
@@ -242,9 +248,17 @@ function cancelImport() {
 }
 
 @keyframes pop {
-  0% { transform: scale(0.6); opacity: 0; }
-  70% { transform: scale(1.08); opacity: 1; }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .state-error {
@@ -264,7 +278,12 @@ function cancelImport() {
   padding: 0.45rem 1.1rem;
   border-radius: 6px;
   cursor: pointer;
-  transition: color 0.18s ease-out, border-color 0.18s ease-out, background 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.15s ease-out;
+  transition:
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    background 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    transform 0.15s ease-out;
 }
 
 .back-btn:hover {
