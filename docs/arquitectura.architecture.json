@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura del temporizador de intervalos",
+    "locale": "es",
+    "output": "docs/arquitectura.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/iax7/timers",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "6731425ab6bb084d41f571c06b092429b6f9f8c6"
+    }
+  },
+  "components": [
+    {
+      "id": "usuario",
+      "type": "external",
+      "label": "Usuario",
+      "sublabel": "navegador o móvil",
+      "pos": [40, 40],
+      "size": [150, 60]
+    },
+    {
+      "id": "pwa",
+      "type": "frontend",
+      "label": "App Vue 3 PWA",
+      "sublabel": "Vite + Workbox",
+      "pos": [250, 40],
+      "size": [150, 64],
+      "sources": [
+        { "path": "vite.config.ts", "line": 29, "end_line": 85, "label": "plugin PWA y Workbox" },
+        { "path": "src/main.ts", "line": 1, "end_line": 14, "label": "arranque de la app" },
+        { "path": "src/App.vue", "line": 1, "end_line": 9, "label": "RouterView + InstallPrompt" }
+      ]
+    },
+    {
+      "id": "router",
+      "type": "frontend",
+      "label": "Vue Router",
+      "sublabel": "hash · lazy import",
+      "pos": [460, 40],
+      "size": [150, 60],
+      "sources": [{ "path": "src/router/index.ts", "line": 4, "end_line": 31 }]
+    },
+    {
+      "id": "home",
+      "type": "frontend",
+      "label": "HomeView",
+      "sublabel": "lista y formulario",
+      "pos": [180, 200],
+      "size": [170, 64],
+      "sources": [{ "path": "src/views/HomeView.vue", "line": 16, "end_line": 44 }]
+    },
+    {
+      "id": "timer",
+      "type": "frontend",
+      "label": "TimerView",
+      "sublabel": "temporizador activo",
+      "tag": "motor rAF · audio · wake lock",
+      "pos": [520, 200],
+      "size": [170, 64],
+      "sources": [
+        { "path": "src/views/TimerView.vue", "line": 197, "end_line": 266, "label": "máquina de fases rAF" },
+        { "path": "src/views/TimerView.vue", "line": 39, "end_line": 65, "label": "Wake Lock" },
+        { "path": "src/views/TimerView.vue", "line": 13, "end_line": 19, "label": "audio y tema" }
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "frontend",
+      "label": "Settings · Import",
+      "sublabel": "respaldo y enlace",
+      "pos": [860, 200],
+      "size": [170, 64],
+      "sources": [
+        { "path": "src/views/SettingsView.vue", "line": 94, "end_line": 184, "label": "subir, restaurar y portapapeles" },
+        { "path": "src/views/ImportView.vue", "line": 24, "end_line": 59, "label": "enlace de importación" }
+      ]
+    },
+    {
+      "id": "store",
+      "type": "backend",
+      "label": "Pinia",
+      "sublabel": "protocolos · tema de audio",
+      "pos": [520, 340],
+      "size": [170, 64],
+      "sources": [
+        { "path": "src/stores/protocols.ts", "line": 24, "end_line": 58, "label": "store de protocolos" },
+        { "path": "src/stores/audioTheme.ts", "line": 7, "end_line": 26, "label": "store de tema de audio" }
+      ]
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "localStorage",
+      "sublabel": "datos · tema de audio",
+      "pos": [520, 450],
+      "size": [170, 60],
+      "sources": [
+        { "path": "src/stores/protocols.ts", "line": 6, "end_line": 6, "label": "interval-timer-data" },
+        { "path": "src/stores/audioTheme.ts", "line": 5, "end_line": 5, "label": "interval-timer-audio-theme" }
+      ]
+    },
+    {
+      "id": "dpaste",
+      "type": "cloud",
+      "label": "dpaste.com",
+      "sublabel": "respaldo JSON",
+      "pos": [1160, 200],
+      "size": [170, 60],
+      "sources": [
+        { "path": "src/views/SettingsView.vue", "line": 111, "end_line": 116, "label": "subida del respaldo" },
+        { "path": "src/views/ImportView.vue", "line": 34, "end_line": 41, "label": "descarga del respaldo" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Navegador (cliente)",
+      "wraps": ["pwa", "router", "home", "timer", "sync", "store", "storage"]
+    }
+  ],
+  "connections": [
+    { "id": "usuario-pwa", "from": "usuario", "to": "pwa" },
+    { "id": "pwa-router", "from": "pwa", "to": "router" },
+    { "id": "router-home", "from": "router", "to": "home", "label": "ruta /" },
+    {
+      "id": "router-timer",
+      "from": "router",
+      "to": "timer",
+      "label": "ruta /timer/:id",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    { "id": "router-sync", "from": "router", "to": "sync", "label": "ruta /settings · /import" },
+    { "id": "home-store", "from": "home", "to": "store", "label": "CRUD de protocolos" },
+    {
+      "id": "timer-store",
+      "from": "timer",
+      "to": "store",
+      "label": "protocolo y tema",
+      "labelAt": [605, 302]
+    },
+    { "id": "sync-store", "from": "sync", "to": "store", "label": "loadFromStorage()" },
+    {
+      "id": "store-storage",
+      "from": "store",
+      "to": "storage",
+      "label": "persiste (watch)",
+      "labelAt": [605, 427]
+    },
+    { "id": "sync-dpaste", "from": "sync", "to": "dpaste", "label": "subir · restaurar" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Entrada y navegación",
+      "items": [
+        "Vite genera la PWA con Workbox y autoUpdate",
+        "Vue Router resuelve /, /timer/:id, /settings y /import",
+        "Timer, Settings e Import se cargan con lazy import",
+        "InstallPrompt ofrece instalar solo en la portada"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Estado y persistencia",
+      "items": [
+        "Pinia guarda protocolos y tema de audio por separado",
+        "Un watch profundo escribe en localStorage; la cuota se captura",
+        "Sin datos guardados se usan los protocolos por defecto"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Tiempo real",
+      "items": [
+        "requestAnimationFrame mueve prep, interval, rest y complete",
+        "Web Audio sintetiza los avisos según el tema elegido",
+        "Wake Lock, vibración y confetti acompañan la sesión"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Respaldo y enlace",
+      "items": [
+        "El JSON se sube a dpaste.com con 365 días de caducidad",
+        "El enlace compartido es #/import?id=… y valida antes de escribir",
+        "ImportView previsualiza y solo aplica al confirmar"
+      ]
+    }
+  ]
+}
