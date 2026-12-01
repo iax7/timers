@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { useProtocolsStore } from '@/stores/protocols'
 import ProtocolCard from '@/components/ProtocolCard.vue'
 import ProtocolForm from '@/components/ProtocolForm.vue'
+import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import IconSettings from '@/icons/IconSettings.vue'
 import IconPlus from '@/icons/IconPlus.vue'
 import type { Protocol } from '@/types/protocol'
@@ -12,6 +13,7 @@ const router = useRouter()
 const store = useProtocolsStore()
 const showForm = ref(false)
 const editingProtocol = ref<Protocol | null>(null)
+const deletingProtocol = ref<Protocol | null>(null)
 
 const protocols = computed(() => store.protocols)
 
@@ -36,7 +38,12 @@ function handleEdit(protocol: Protocol) {
 }
 
 function handleDelete(id: string) {
-  store.removeProtocol(id)
+  deletingProtocol.value = protocols.value.find((p) => p.id === id) ?? null
+}
+
+function confirmDelete() {
+  if (deletingProtocol.value) store.removeProtocol(deletingProtocol.value.id)
+  deletingProtocol.value = null
 }
 
 function handleSelect(id: string) {
@@ -103,6 +110,16 @@ function handleSelect(id: string) {
         :protocol="editingProtocol ?? undefined"
         @save="handleSave"
         @cancel="handleCancel"
+      />
+    </Transition>
+
+    <Transition name="modal">
+      <ConfirmDialog
+        v-if="deletingProtocol"
+        title="Delete timer?"
+        :message="deletingProtocol.name + ' will be permanently removed.'"
+        @confirm="confirmDelete"
+        @cancel="deletingProtocol = null"
       />
     </Transition>
   </div>

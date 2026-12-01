@@ -1,34 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, onUnmounted } from 'vue'
+import { computed } from 'vue'
 import type { Protocol } from '@/types/protocol'
 import IconEdit from '@/icons/IconEdit.vue'
 import IconTrash from '@/icons/IconTrash.vue'
 
 const props = defineProps<{ protocol: Protocol }>()
 const emit = defineEmits<{ delete: [id: string]; select: []; edit: [protocol: Protocol] }>()
-
-const confirming = ref(false)
-let cancelTimer: ReturnType<typeof setTimeout>
-
-onUnmounted(() => clearTimeout(cancelTimer))
-
-function requestDelete() {
-  confirming.value = true
-  cancelTimer = setTimeout(() => {
-    confirming.value = false
-  }, 3000)
-}
-
-function confirmDelete() {
-  clearTimeout(cancelTimer)
-  confirming.value = false
-  emit('delete', props.protocol.id)
-}
-
-function cancelDelete() {
-  clearTimeout(cancelTimer)
-  confirming.value = false
-}
 
 const COLORS = ['#1aff7a', '#ff7a1a', '#ff3a5c', '#00c8ff', '#c084fc', '#ffd700']
 
@@ -114,26 +91,15 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
       </span>
     </footer>
 
-    <div class="card-actions" :class="{ 'card-actions--open': confirming }" @click.stop>
+    <div class="card-actions" @click.stop>
       <button class="card-edit" @click="emit('edit', props.protocol)">
         <IconEdit />
         EDIT
       </button>
-      <div class="card-delete-zone">
-        <Transition name="confirm">
-          <div v-if="confirming" class="card-confirm">
-            <span class="card-confirm-text">Delete?</span>
-            <button class="card-confirm-btn card-confirm-btn--yes" @click="confirmDelete">
-              Yes
-            </button>
-            <button class="card-confirm-btn card-confirm-btn--no" @click="cancelDelete">No</button>
-          </div>
-          <button v-else class="card-delete" @click="requestDelete">
-            <IconTrash />
-            DELETE
-          </button>
-        </Transition>
-      </div>
+      <button class="card-delete" @click="emit('delete', props.protocol.id)">
+        <IconTrash />
+        DELETE
+      </button>
     </div>
   </article>
 </template>
@@ -182,18 +148,8 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
   transition: opacity 0.15s;
 }
 
-.card:hover .card-actions,
-.card-actions--open {
+.card:hover .card-actions {
   opacity: 1;
-}
-
-.card-delete-zone {
-  display: grid;
-  place-items: center;
-}
-
-.card-delete-zone > * {
-  grid-area: 1 / 1;
 }
 
 .card-edit,
@@ -233,65 +189,6 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
 .card-delete:hover {
   color: var(--accent-red);
   border-color: var(--accent-red);
-}
-
-.card-confirm {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.card-confirm-text {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
-  color: var(--accent-red);
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.card-confirm-btn {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  padding: 0.15rem 0.4rem;
-  border: 1px solid;
-  cursor: pointer;
-  background: transparent;
-  transition:
-    background 0.18s ease-out,
-    color 0.18s ease-out,
-    transform 0.15s ease-out;
-  line-height: 1.4;
-}
-
-.card-confirm-btn--yes {
-  color: var(--accent-red);
-  border-color: var(--accent-red);
-}
-
-.card-confirm-btn--yes:hover {
-  background: var(--accent-red);
-  color: #fff;
-}
-
-.card-confirm-btn--no {
-  color: var(--text-muted);
-  border-color: var(--border-bright);
-}
-
-.card-confirm-btn--no:hover {
-  color: var(--text);
-}
-
-/* Confirm zone transition */
-.confirm-enter-active,
-.confirm-leave-active {
-  transition: opacity 0.15s ease;
-}
-.confirm-enter-from,
-.confirm-leave-to {
-  opacity: 0;
 }
 
 .card-header {

@@ -96,34 +96,16 @@ describe('ProtocolCard', () => {
     })
   })
 
-  describe('delete confirmation flow', () => {
-    it('shows confirm dialog after clicking DELETE', async () => {
+  describe('delete', () => {
+    it('emits delete with protocol id immediately', async () => {
       const wrapper = mount(ProtocolCard, { props: { protocol: tabata } })
       await wrapper.find('.card-delete').trigger('click')
-      expect(wrapper.find('.card-confirm').exists()).toBe(true)
-      expect(wrapper.find('.card-delete').exists()).toBe(false)
-    })
-
-    it('emits delete with protocol id when confirmed', async () => {
-      const wrapper = mount(ProtocolCard, { props: { protocol: tabata } })
-      await wrapper.find('.card-delete').trigger('click')
-      await wrapper.find('.card-confirm-btn--yes').trigger('click')
       expect(wrapper.emitted('delete')?.[0]).toEqual(['tabata'])
     })
 
-    it('hides confirm and does not emit when cancelled', async () => {
+    it('does not emit select when delete button is clicked', async () => {
       const wrapper = mount(ProtocolCard, { props: { protocol: tabata } })
       await wrapper.find('.card-delete').trigger('click')
-      await wrapper.find('.card-confirm-btn--no').trigger('click')
-      expect(wrapper.emitted('delete')).toBeFalsy()
-      expect(wrapper.find('.card-confirm').exists()).toBe(false)
-      expect(wrapper.find('.card-delete').exists()).toBe(true)
-    })
-
-    it('does not emit select when confirm dialog is clicked', async () => {
-      const wrapper = mount(ProtocolCard, { props: { protocol: tabata } })
-      await wrapper.find('.card-delete').trigger('click')
-      await wrapper.find('.card-confirm').trigger('click')
       expect(wrapper.emitted('select')).toBeFalsy()
     })
   })
