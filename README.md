@@ -35,7 +35,7 @@ pnpm dev
 pnpm dev          # dev server with HMR
 pnpm build        # type-check + production build
 pnpm type-check   # vue-tsc only
-pnpm lint         # oxlint + eslint with auto-fix
+pnpm lint         # oxlint with auto-fix
 pnpm test:unit    # Vitest
 ```
 

@@ -8,10 +8,10 @@ This file provides guidance to AI coding agents when working with code in this r
 pnpm dev          # dev server with HMR (Vite)
 pnpm build        # type-check + production build
 pnpm type-check   # vue-tsc only, no emit — fastest correctness check
-pnpm lint         # oxlint + eslint with auto-fix
-pnpm lint:check   # same, no auto-fix (CI)
-pnpm format       # prettier --write over the repo
-pnpm format:check # prettier --check (CI)
+pnpm lint         # oxlint with auto-fix
+pnpm lint:check   # oxlint only, no auto-fix (CI)
+pnpm format       # oxfmt over the repo
+pnpm format:check # oxfmt --check (CI)
 pnpm test:unit    # Vitest (jsdom)
 ```
 
@@ -21,8 +21,8 @@ Node version is pinned via `mise.toml` (Node 26) and `package.json` `engines`, n
 
 ### Code style
 
-- Prettier: no semicolons, single quotes, `printWidth: 100`.
-- `pnpm lint` runs oxlint then eslint. `.oxlintrc.json` only treats the `correctness` category as an error (not oxlint's full recommended set). `eslint.config.ts` calls `buildFromOxlintConfigFile('.oxlintrc.json')` to disable ESLint rules oxlint already covers, and ends with `skipFormatting` so ESLint never fights Prettier.
+- Oxfmt: no semicolons, single quotes, `printWidth: 100`, configured in `.oxfmtrc.json`.
+- Oxlint: `.oxlintrc.json` only treats the `correctness` category as an error (not oxlint's full recommended set).
 - Tests live in `src/**/__tests__/*.spec.ts`.
 
 ## Architecture

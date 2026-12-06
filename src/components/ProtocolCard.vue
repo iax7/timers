@@ -78,17 +78,11 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
     </div>
 
     <footer class="card-footer">
-      <span class="card-stat">
-        <strong>{{ protocol.sets }}</strong> sets
-      </span>
+      <span class="card-stat"> <strong>{{ protocol.sets }}</strong> sets </span>
       <span class="card-sep">·</span>
-      <span class="card-stat">
-        <strong>{{ formatTime(protocol.prepTime) }}</strong> prep
-      </span>
+      <span class="card-stat"> <strong>{{ formatTime(protocol.prepTime) }}</strong> prep </span>
       <span class="card-sep">·</span>
-      <span class="card-stat">
-        <strong>{{ formatTime(cycleTotal) }}</strong> /set
-      </span>
+      <span class="card-stat"> <strong>{{ formatTime(cycleTotal) }}</strong> /set </span>
     </footer>
 
     <div class="card-actions" @click.stop>
