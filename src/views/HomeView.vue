@@ -7,6 +7,7 @@ import ProtocolForm from '@/components/ProtocolForm.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import IconSettings from '@/icons/IconSettings.vue'
 import IconPlus from '@/icons/IconPlus.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import type { Protocol } from '@/types/protocol'
 
 const router = useRouter()
@@ -56,7 +57,7 @@ function handleSelect(id: string) {
     <header class="site-header">
       <div class="site-header-inner">
         <div class="site-logo">
-          <span class="site-logo-icon">◎</span>
+          <AppIcon class="site-logo-icon" />
           <span class="site-logo-text">INTERVAL<span class="site-logo-accent">TIMER</span></span>
         </div>
         <div class="header-actions">
@@ -92,10 +93,11 @@ function handleSelect(id: string) {
 
       <div v-else class="protocol-grid">
         <ProtocolCard
-          @edit="handleEdit"
-          v-for="protocol in protocols"
+          v-for="(protocol, index) in protocols"
           :key="protocol.id"
           :protocol="protocol"
+          :style="{ '--stagger': `${Math.min(index, 8) * 45}ms` }"
+          @edit="handleEdit"
           @delete="handleDelete"
           @select="handleSelect(protocol.id)"
         />
@@ -138,9 +140,9 @@ function handleSelect(id: string) {
   padding: 0 1.25rem;
   position: sticky;
   top: 0;
-  background: rgba(12, 12, 20, 0.9);
+  background: rgba(12, 12, 20, 0.82);
   z-index: 10;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px) saturate(1.2);
 }
 
 .site-header-inner {
@@ -159,9 +161,10 @@ function handleSelect(id: string) {
 }
 
 .site-logo-icon {
-  font-size: 1.4rem;
-  color: var(--accent);
-  line-height: 1;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .site-logo-text {
@@ -177,22 +180,26 @@ function handleSelect(id: string) {
 }
 
 .header-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
+  height: 2.25rem;
   background: var(--accent);
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   color: var(--accent-on);
-  padding: 0.45rem 1rem;
+  padding: 0 1rem;
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 0.9rem;
   font-weight: 800;
+  line-height: 1;
   letter-spacing: 0.08em;
   cursor: pointer;
   transition:
-    background 0.18s ease-out,
-    box-shadow 0.18s ease-out,
-    transform 0.15s ease-out;
+    background 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .header-btn svg {
@@ -207,10 +214,11 @@ function handleSelect(id: string) {
 }
 
 .header-btn--ghost {
+  width: 2.25rem;
   background: transparent;
   border: 1px solid var(--border-bright);
   color: var(--text-dim);
-  padding: 0.4rem;
+  padding: 0;
 }
 
 .header-btn--ghost svg {
@@ -227,7 +235,7 @@ function handleSelect(id: string) {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .header-btn--new-timer {
@@ -334,11 +342,12 @@ function handleSelect(id: string) {
   letter-spacing: 0.08em;
   cursor: pointer;
   border: 1px solid;
+  border-radius: var(--radius-sm);
   transition:
-    background 0.18s ease-out,
-    color 0.18s ease-out,
-    box-shadow 0.18s ease-out,
-    transform 0.15s ease-out;
+    background 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
   background: transparent;
 }
 
@@ -397,17 +406,5 @@ function handleSelect(id: string) {
   .fab {
     display: none;
   }
-}
-
-/* Modal transition */
-.modal-enter-active {
-  transition: opacity 0.25s ease;
-}
-.modal-leave-active {
-  transition: opacity 0.2s ease;
-}
-.modal-enter-from,
-.modal-leave-to {
-  opacity: 0;
 }
 </style>

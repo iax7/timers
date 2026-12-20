@@ -1,67 +1,13 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
 import IconDownload from '@/icons/IconDownload.vue'
+import { usePwaInstall } from '@/composables/usePwaInstall'
 
-const route = useRoute()
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt(): Promise<void>
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
-}
-
-const deferredPrompt = ref<BeforeInstallPromptEvent | null>(null)
-const isIOS = ref(false)
-const isInstalled = ref(false)
-const dismissed = ref(false)
-
-function onBeforeInstall(e: Event) {
-  e.preventDefault()
-  deferredPrompt.value = e as BeforeInstallPromptEvent
-}
-
-function onAppInstalled() {
-  isInstalled.value = true
-  deferredPrompt.value = null
-}
-
-async function install() {
-  if (!deferredPrompt.value) return
-  await deferredPrompt.value.prompt()
-  const { outcome } = await deferredPrompt.value.userChoice
-  if (outcome === 'accepted') isInstalled.value = true
-  deferredPrompt.value = null
-}
-
-onMounted(() => {
-  const ua = navigator.userAgent
-  isIOS.value = /iphone|ipad|ipod/i.test(ua) && !('MSStream' in window)
-
-  // Already installed as standalone
-  if (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    ('standalone' in navigator && (navigator as { standalone?: boolean }).standalone)
-  ) {
-    isInstalled.value = true
-    return
-  }
-
-  window.addEventListener('beforeinstallprompt', onBeforeInstall)
-  window.addEventListener('appinstalled', onAppInstalled)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('beforeinstallprompt', onBeforeInstall)
-  window.removeEventListener('appinstalled', onAppInstalled)
-})
+const { showBanner, isIOS, install, dismiss } = usePwaInstall()
 </script>
 
 <template>
   <Transition name="slide-up">
-    <div
-      v-if="route.name === 'home' && !isInstalled && !dismissed && (deferredPrompt || isIOS)"
-      class="install-banner"
-    >
+    <div v-if="showBanner" class="install-banner">
       <div class="install-content">
         <IconDownload class="install-icon" />
         <div class="install-text">
@@ -74,7 +20,7 @@ onUnmounted(() => {
       </div>
       <div class="install-actions">
         <button v-if="!isIOS" class="btn-install" @click="install">Install</button>
-        <button class="btn-dismiss" @click="dismissed = true" aria-label="Dismiss">✕</button>
+        <button class="btn-dismiss" @click="dismiss" aria-label="Dismiss">✕</button>
       </div>
     </div>
   </Transition>
@@ -87,16 +33,17 @@ onUnmounted(() => {
   left: 50%;
   translate: -50% 0;
   width: min(calc(100vw - 2rem), 420px);
-  background: var(--bg-card);
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
   border: 1px solid var(--border-bright);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  z-index: 1000;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 90;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
 }
 
 .install-content {
@@ -145,14 +92,20 @@ onUnmounted(() => {
   background: var(--accent);
   color: var(--accent-on);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 0.4rem 0.9rem;
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.05em;
   cursor: pointer;
-  transition: background 0.15s;
+  transition:
+    background 0.15s var(--ease-out),
+    box-shadow 0.15s var(--ease-out);
+}
+
+.btn-install:hover {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .btn-install:hover {
@@ -176,7 +129,9 @@ onUnmounted(() => {
 
 .slide-up-enter-active,
 .slide-up-leave-active {
-  transition: all 0.3s ease;
+  transition:
+    opacity 0.25s var(--ease-out),
+    translate 0.3s var(--ease-out);
 }
 
 .slide-up-enter-from,

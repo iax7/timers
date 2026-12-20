@@ -94,6 +94,26 @@ describe('ProtocolCard', () => {
       await wrapper.find('.card-edit').trigger('click')
       expect(wrapper.emitted('select')).toBeFalsy()
     })
+
+    it('uses real buttons with accessible names for card actions', async () => {
+      const wrapper = mount(ProtocolCard, { props: { protocol: tabata } })
+      const buttons = wrapper.findAll('.card-action')
+
+      expect(buttons).toHaveLength(3)
+      for (const button of buttons) expect(button.attributes('type')).toBe('button')
+      expect(wrapper.find('.card-open').attributes('aria-label')).toBe('Open Tabata Protocol timer')
+      expect(wrapper.find('.card-edit').attributes('aria-label')).toBe('Edit Tabata Protocol')
+      expect(wrapper.find('.card-delete').attributes('aria-label')).toBe('Delete Tabata Protocol')
+    })
+
+    it('emits select from the open button without requiring keyboard on the card', async () => {
+      const wrapper = mount(ProtocolCard, { props: { protocol: tabata } })
+      expect(wrapper.find('.card').attributes('role')).toBeUndefined()
+      expect(wrapper.find('.card').attributes('tabindex')).toBeUndefined()
+
+      await wrapper.find('.card-open').trigger('click')
+      expect(wrapper.emitted('select')).toHaveLength(1)
+    })
   })
 
   describe('delete', () => {

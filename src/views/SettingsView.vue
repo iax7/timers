@@ -3,11 +3,19 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useProtocolsStore, parseProtocols } from '@/stores/protocols'
 import { useAudioThemeStore } from '@/stores/audioTheme'
+import { usePwaInstall } from '@/composables/usePwaInstall'
 import { useAudio } from '@/audio/useAudio'
 import { themes } from '@/audio/themes'
 import IconChevronLeft from '@/icons/IconChevronLeft.vue'
 import IconCopy from '@/icons/IconCopy.vue'
 import IconCheck from '@/icons/IconCheck.vue'
+import IconDownload from '@/icons/IconDownload.vue'
+import IconDatabase from '@/icons/IconDatabase.vue'
+import IconSound from '@/icons/IconSound.vue'
+import IconInfo from '@/icons/IconInfo.vue'
+import IconHeart from '@/icons/IconHeart.vue'
+import IconGithub from '@/icons/IconGithub.vue'
+import IconExternal from '@/icons/IconExternal.vue'
 
 const DATA_KEY = 'interval-timer-data'
 const URL_KEY = 'interval-timer-data-url'
@@ -18,6 +26,12 @@ const store = useProtocolsStore()
 const audioTheme = useAudioThemeStore()
 const audio = useAudio(() => audioTheme.currentTheme)
 const isDev = import.meta.env.DEV
+const {
+  isInstalled: pwaInstalled,
+  isIOS: pwaIsIOS,
+  canPrompt: pwaCanPrompt,
+  install: installPwa,
+} = usePwaInstall()
 
 function selectTheme(id: string) {
   audioTheme.setTheme(id)
@@ -197,10 +211,65 @@ async function importFromClipboard() {
     </header>
 
     <main class="main">
-      <section class="section">
-        <h2 class="section-title">Data</h2>
+      <section class="card">
+        <h2 class="card-title">
+          <IconDownload />
+          Install app
+        </h2>
+        <p v-if="pwaInstalled" class="card-desc">Timers is already installed on this device.</p>
+        <p v-else-if="pwaIsIOS" class="card-desc">
+          Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.
+        </p>
+        <template v-else-if="pwaCanPrompt">
+          <p class="card-desc">Install Timers on this device for quick access and offline use.</p>
+          <button
+            class="action-btn action-btn--primary action-btn--install action-btn--block"
+            @click="installPwa"
+          >
+            <IconDownload class="btn-icon" />
+            Install
+          </button>
+        </template>
+        <p v-else class="card-desc">Installation is not available in this browser.</p>
+      </section>
 
-        <div class="card">
+      <section class="card">
+        <h2 class="card-title">
+          <IconSound />
+          Sound
+        </h2>
+        <p class="card-desc">Tap a theme to preview and select.</p>
+        <div class="card-body">
+          <div class="theme-grid">
+            <button
+              v-for="theme in themes"
+              :key="theme.id"
+              class="theme-btn"
+              :class="{ 'theme-btn--active': audioTheme.themeId === theme.id }"
+              @click="selectTheme(theme.id)"
+            >
+              <span class="theme-btn-name">{{ theme.name }}</span>
+              <span class="theme-btn-desc">{{ theme.description }}</span>
+            </button>
+          </div>
+          <div v-if="isDev" class="theme-preview">
+            <span class="theme-preview-label">Preview active theme (dev)</span>
+            <div class="theme-preview-btns">
+              <button class="preview-btn" @click="previewBeep">Beep</button>
+              <button class="preview-btn" @click="previewPhase">Phase</button>
+              <button class="preview-btn" @click="previewComplete">Complete</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">
+          <IconDatabase />
+          Data
+        </h2>
+        <p class="card-desc">Back up, restore, or import your timers.</p>
+        <div class="card-body">
           <div class="card-row">
             <div class="card-info">
               <span class="card-label">Backup to cloud</span>
@@ -285,56 +354,52 @@ async function importFromClipboard() {
               Imported successfully.
             </div>
           </Transition>
-        </div>
 
-        <Transition name="fade">
-          <div v-if="errorMsg" class="status status--err">{{ errorMsg }}</div>
-        </Transition>
+          <Transition name="fade">
+            <div v-if="errorMsg" class="status status--err">{{ errorMsg }}</div>
+          </Transition>
+        </div>
       </section>
 
-      <section class="section" style="margin-top: 2rem">
-        <h2 class="section-title">Sound</h2>
-        <div class="card">
-          <div class="card-row">
-            <div class="card-info">
-              <span class="card-label">Theme</span>
-              <span class="card-desc">Tap to preview and select.</span>
-            </div>
-          </div>
-          <div class="theme-grid">
-            <button
-              v-for="theme in themes"
-              :key="theme.id"
-              class="theme-btn"
-              :class="{ 'theme-btn--active': audioTheme.themeId === theme.id }"
-              @click="selectTheme(theme.id)"
+      <section class="card">
+        <h2 class="card-title">
+          <IconInfo />
+          About
+        </h2>
+        <div class="card-body">
+          <div class="about-links">
+            <a href="https://github.com/iax7" target="_blank" rel="noreferrer" class="about-link">
+              <IconHeart class="about-link-icon about-link-icon--heart" />
+              <span class="about-link-text">
+                <span class="about-link-kicker">Made with love by</span>
+                <span class="about-link-value">iax7</span>
+              </span>
+              <IconExternal class="about-link-external" />
+            </a>
+            <a
+              href="https://github.com/iax7/timers"
+              target="_blank"
+              rel="noreferrer"
+              class="about-link"
             >
-              <span class="theme-btn-name">{{ theme.name }}</span>
-              <span class="theme-btn-desc">{{ theme.description }}</span>
-            </button>
+              <IconGithub class="about-link-icon" />
+              <span class="about-link-text">
+                <span class="about-link-kicker">Source code</span>
+                <span class="about-link-value">iax7/timers</span>
+              </span>
+              <IconExternal class="about-link-external" />
+            </a>
           </div>
-          <div v-if="isDev" class="theme-preview">
-            <span class="theme-preview-label">Preview active theme (dev)</span>
-            <div class="theme-preview-btns">
-              <button class="preview-btn" @click="previewBeep">Beep</button>
-              <button class="preview-btn" @click="previewPhase">Phase</button>
-              <button class="preview-btn" @click="previewComplete">Complete</button>
+          <dl class="about-meta">
+            <div class="about-meta-row">
+              <dt class="card-desc">Build</dt>
+              <dd class="card-text-mono">{{ buildDate }}</dd>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" style="margin-top: 2rem">
-        <h2 class="section-title">About</h2>
-        <div class="card">
-          <div class="card-row">
-            <span class="card-label">Build</span>
-            <span class="card-text-mono">{{ buildDate }}</span>
-          </div>
-          <div class="card-row">
-            <span class="card-label">Commit</span>
-            <span class="card-text-mono">{{ buildSha }}</span>
-          </div>
+            <div class="about-meta-row">
+              <dt class="card-desc">Commit</dt>
+              <dd class="card-text-mono">{{ buildSha }}</dd>
+            </div>
+          </dl>
         </div>
       </section>
     </main>
@@ -354,8 +419,8 @@ async function importFromClipboard() {
   padding: 0 1.25rem;
   position: sticky;
   top: 0;
-  background: rgba(12, 12, 20, 0.9);
-  backdrop-filter: blur(8px);
+  background: rgba(12, 12, 20, 0.82);
+  backdrop-filter: blur(12px) saturate(1.2);
   z-index: 10;
 }
 
@@ -374,7 +439,7 @@ async function importFromClipboard() {
   gap: 0.4rem;
   background: transparent;
   border: 1px solid var(--border-bright);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--text-dim);
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 0.9rem;
@@ -383,10 +448,10 @@ async function importFromClipboard() {
   cursor: pointer;
   padding: 0.4rem 0.85rem;
   transition:
-    background 0.18s ease-out,
-    border-color 0.18s ease-out,
-    color 0.18s ease-out,
-    transform 0.15s ease-out;
+    background 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .back-btn svg {
@@ -411,38 +476,180 @@ async function importFromClipboard() {
 /* Main */
 .main {
   flex: 1;
-  padding: 2rem 1.25rem;
-  max-width: 640px;
   width: 100%;
+  max-width: 36rem;
   margin: 0 auto;
-}
-
-/* Section */
-.section {
+  padding: 2rem 1.25rem 3rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.section-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin: 0 0 0.375rem;
+  gap: 1.5rem;
 }
 
 /* Cards */
 .card {
-  background: var(--bg-card);
+  background: color-mix(in srgb, var(--bg-card) 78%, transparent);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out);
+  animation: card-in 0.35s var(--ease-out) both;
+}
+
+.card:nth-of-type(2) {
+  animation-delay: 55ms;
+}
+
+.card:nth-of-type(3) {
+  animation-delay: 110ms;
+}
+
+.card:nth-of-type(4) {
+  animation-delay: 165ms;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card:hover {
+  border-color: var(--border-bright);
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.8);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.card-title svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.card-body {
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
+}
+
+/* About */
+.about-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.18s var(--ease-out);
+}
+
+.about-link + .about-link {
+  border-top: 1px solid var(--border);
+}
+
+.about-link:hover {
+  color: var(--accent);
+}
+
+.about-link-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.about-link-icon--heart {
+  color: var(--accent-orange);
+}
+
+.about-link-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.about-link-kicker {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.about-link-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  transition: color 0.18s var(--ease-out);
+}
+
+.about-link:hover .about-link-value {
+  color: var(--accent);
+}
+
+.about-link-external {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition:
+    color 0.18s var(--ease-out),
+    transform 0.18s var(--ease-out);
+}
+
+.about-link:hover .about-link-external {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+.about-meta {
+  margin-top: 0.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.about-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .card-row {
@@ -479,6 +686,11 @@ async function importFromClipboard() {
   color: var(--text-dim);
 }
 
+.card-desc strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .card-desc--muted {
   color: var(--text-muted);
 }
@@ -505,14 +717,14 @@ async function importFromClipboard() {
   height: 28px;
   background: transparent;
   border: 1px solid var(--border-bright);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--text-muted);
   cursor: pointer;
   transition:
-    color 0.18s ease-out,
-    border-color 0.18s ease-out,
-    background 0.18s ease-out,
-    transform 0.15s ease-out;
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    background 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .copy-btn svg {
@@ -539,15 +751,32 @@ async function importFromClipboard() {
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.07em;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    background 0.18s ease-out,
-    color 0.18s ease-out,
-    border-color 0.18s ease-out,
-    box-shadow 0.18s ease-out,
-    transform 0.15s ease-out;
+    background 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
   border: 1px solid;
+}
+
+.action-btn--install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.action-btn--block {
+  width: 100%;
+  justify-content: center;
+  padding-block: 0.7rem;
+}
+
+.btn-icon {
+  width: 14px;
+  height: 14px;
 }
 
 .action-btn:disabled {

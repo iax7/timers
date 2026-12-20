@@ -125,6 +125,8 @@ const ringProgress = computed(() => {
 
 const ringDashoffset = computed(() => CIRCUMFERENCE * ringProgress.value)
 
+const phaseKey = computed(() => `${phase.value}-${currentSet.value}-${currentIntervalIndex.value}`)
+
 // ─── Display time ─────────────────────────────────────────
 const phaseRemainingMs = computed(() => Math.max(0, currentPhaseDurationMs.value - elapsed.value))
 
@@ -370,10 +372,11 @@ onUnmounted(() => {
               :stroke="currentPhaseColor"
               :stroke-dasharray="CIRCUMFERENCE"
               :stroke-dashoffset="ringDashoffset"
+              :style="{ '--phase-color': currentPhaseColor }"
             />
           </svg>
 
-          <div class="ring-center">
+          <div :key="phaseKey" class="ring-center">
             <div class="ring-time" :style="{ color: currentPhaseColor }">
               {{ phase === 'complete' ? '0:00' : displayTime }}
             </div>
@@ -478,8 +481,8 @@ onUnmounted(() => {
   padding: 0 1.25rem;
   position: sticky;
   top: 0;
-  background: rgba(12, 12, 20, 0.9);
-  backdrop-filter: blur(8px);
+  background: rgba(12, 12, 20, 0.82);
+  backdrop-filter: blur(12px) saturate(1.2);
   z-index: 10;
   flex-shrink: 0;
 }
@@ -499,7 +502,7 @@ onUnmounted(() => {
   gap: 0.4rem;
   background: transparent;
   border: 1px solid var(--border-bright);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--text-dim);
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 0.9rem;
@@ -508,10 +511,10 @@ onUnmounted(() => {
   cursor: pointer;
   padding: 0.4rem 0.85rem;
   transition:
-    background 0.18s ease-out,
-    border-color 0.18s ease-out,
-    color 0.18s ease-out,
-    transform 0.15s ease-out;
+    background 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .back-btn svg {
@@ -590,8 +593,9 @@ onUnmounted(() => {
 
 .ring-progress {
   transition:
-    stroke 0.4s ease,
+    stroke 0.4s var(--ease-out),
     stroke-dashoffset 0.05s linear;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--phase-color) 65%, transparent));
 }
 
 /* Center of ring */
@@ -603,6 +607,18 @@ onUnmounted(() => {
   align-items: center;
   gap: 0.4rem;
   text-align: center;
+  animation: phase-in 0.36s var(--ease-spring) both;
+}
+
+@keyframes phase-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .ring-time {
@@ -741,6 +757,7 @@ onUnmounted(() => {
   gap: 0.65rem;
   background: var(--accent);
   border: none;
+  border-radius: var(--radius-md);
   color: var(--accent-on);
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 1.25rem;
@@ -748,9 +765,9 @@ onUnmounted(() => {
   letter-spacing: 0.16em;
   cursor: pointer;
   transition:
-    background 0.18s ease-out,
-    box-shadow 0.18s ease-out,
-    transform 0.15s ease-out;
+    background 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .start-btn:hover {
@@ -779,6 +796,7 @@ onUnmounted(() => {
   gap: 0.6rem;
   background: transparent;
   border: 1px solid #8a7300;
+  border-radius: var(--radius-md);
   color: #c9a800;
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 1.1rem;
@@ -786,11 +804,11 @@ onUnmounted(() => {
   letter-spacing: 0.12em;
   cursor: pointer;
   transition:
-    border-color 0.18s ease-out,
-    color 0.18s ease-out,
-    background 0.18s ease-out,
-    box-shadow 0.18s ease-out,
-    transform 0.15s ease-out;
+    border-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    background 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .pause-btn:hover {
@@ -840,15 +858,16 @@ onUnmounted(() => {
 .not-found-btn {
   background: transparent;
   border: 1px solid var(--border-bright);
+  border-radius: var(--radius-sm);
   color: var(--text-dim);
   padding: 0.5rem 1.25rem;
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   cursor: pointer;
   transition:
-    border-color 0.18s ease-out,
-    color 0.18s ease-out,
-    transform 0.15s ease-out;
+    border-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .not-found-btn:hover {

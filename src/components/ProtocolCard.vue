@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { Protocol } from '@/types/protocol'
 import IconEdit from '@/icons/IconEdit.vue'
 import IconTrash from '@/icons/IconTrash.vue'
+import IconChevronRight from '@/icons/IconChevronRight.vue'
 
 const props = defineProps<{ protocol: Protocol }>()
 const emit = defineEmits<{ delete: [id: string]; select: []; edit: [protocol: Protocol] }>()
@@ -31,15 +32,7 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
 </script>
 
 <template>
-  <article
-    class="card"
-    :style="{ '--card-accent': intervalColor(0) }"
-    @click="emit('select')"
-    role="button"
-    tabindex="0"
-    @keydown.enter="emit('select')"
-    @keydown.space.prevent="emit('select')"
-  >
+  <article class="card" :style="{ '--card-accent': intervalColor(0) }" @click="emit('select')">
     <div class="card-top">
       <div class="card-header">
         <h2 class="card-name">{{ protocol.name }}</h2>
@@ -86,11 +79,30 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
     </footer>
 
     <div class="card-actions" @click.stop>
-      <button class="card-edit" @click="emit('edit', props.protocol)">
+      <button
+        type="button"
+        class="card-action card-open"
+        :aria-label="`Open ${protocol.name} timer`"
+        @click="emit('select')"
+      >
+        <IconChevronRight />
+        OPEN
+      </button>
+      <button
+        type="button"
+        class="card-action card-edit"
+        :aria-label="`Edit ${protocol.name}`"
+        @click="emit('edit', props.protocol)"
+      >
         <IconEdit />
         EDIT
       </button>
-      <button class="card-delete" @click="emit('delete', props.protocol.id)">
+      <button
+        type="button"
+        class="card-action card-delete"
+        :aria-label="`Delete ${protocol.name}`"
+        @click="emit('delete', props.protocol.id)"
+      >
         <IconTrash />
         DELETE
       </button>
@@ -109,16 +121,32 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
   flex-direction: column;
   gap: 0.85rem;
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s,
-    transform 0.2s;
+    border-color 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out),
+    transform 0.22s var(--ease-out),
+    background 0.22s var(--ease-out);
   cursor: pointer;
+  animation: card-in 0.4s var(--ease-out) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card:hover {
+  background: color-mix(in srgb, var(--card-accent, var(--accent)) 3%, var(--bg-card));
   border-color: var(--card-accent, var(--accent));
-  box-shadow: 0 0 24px color-mix(in srgb, var(--card-accent, var(--accent)) 18%, transparent);
-  transform: translateY(-1px);
+  box-shadow: 0 12px 32px -12px
+    color-mix(in srgb, var(--card-accent, var(--accent)) 35%, transparent);
+  transform: translateY(-2px);
 }
 
 .card:active {
@@ -134,55 +162,69 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
 .card-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 0.5rem;
-  padding-top: 0.6rem;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--border);
-  opacity: 0;
-  transition: opacity 0.15s;
 }
 
-.card:hover .card-actions {
-  opacity: 1;
-}
-
-.card-edit,
-.card-delete {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  background: transparent;
-  border: 1px solid var(--border-bright);
-  color: var(--text-muted);
-  cursor: pointer;
-  padding: 0.3rem 0.75rem;
+.card-action {
+  flex: 1;
+  min-height: 2.75rem;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  transition:
-    color 0.18s ease-out,
-    border-color 0.18s ease-out,
-    background 0.18s ease-out,
-    transform 0.15s ease-out;
+  padding: 0.5rem 0.65rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   line-height: 1.4;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    background 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
-.card-edit svg,
-.card-delete svg {
-  width: 11px;
-  height: 11px;
+.card-action svg {
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
+}
+
+.card-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.card-open {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.card-open:hover {
+  color: var(--accent-on);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .card-edit:hover {
   color: var(--accent-blue);
   border-color: var(--accent-blue);
+  background: color-mix(in srgb, var(--accent-blue) 8%, transparent);
 }
 
 .card-delete:hover {
   color: var(--accent-red);
   border-color: var(--accent-red);
+  background: color-mix(in srgb, var(--accent-red) 8%, transparent);
 }
 
 .card-header {
@@ -234,6 +276,12 @@ const cycleTotal = computed(() => intervalSum.value + props.protocol.restBetween
   gap: 2px;
   border-radius: 2px;
   overflow: hidden;
+  transition: transform 0.22s var(--ease-out);
+  transform-origin: left center;
+}
+
+.card:hover .card-bars {
+  transform: scaleY(1.5);
 }
 
 .card-bar {

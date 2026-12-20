@@ -44,10 +44,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   background: var(--bg-sheet);
   border: 1px solid var(--border-bright);
   border-top: 3px solid var(--accent-red);
+  border-radius: var(--radius-md);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
 }
 
 .dialog-title {
@@ -83,12 +85,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   text-transform: uppercase;
   cursor: pointer;
   border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   transition:
-    background 0.18s ease-out,
-    color 0.18s ease-out,
-    border-color 0.18s ease-out,
-    box-shadow 0.18s ease-out,
-    transform 0.15s ease-out;
+    background 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .btn--ghost {
@@ -111,5 +114,29 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 .btn--danger:hover {
   box-shadow: 0 0 14px color-mix(in srgb, var(--accent-red) 45%, transparent);
+}
+
+/* Modal transition */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.22s var(--ease-out);
+}
+
+.modal-enter-active .dialog,
+.modal-leave-active .dialog {
+  transition:
+    transform 0.26s var(--ease-out),
+    opacity 0.2s var(--ease-out);
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .dialog,
+.modal-leave-to .dialog {
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
 }
 </style>

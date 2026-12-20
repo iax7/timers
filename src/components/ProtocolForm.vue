@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { reactive, computed, watch } from 'vue'
 import type { Protocol } from '@/types/protocol'
+import IconTrash from '@/icons/IconTrash.vue'
+import IconPlus from '@/icons/IconPlus.vue'
 
 const props = defineProps<{ protocol?: Protocol }>()
 const emit = defineEmits<{
@@ -129,7 +131,7 @@ function handleSave() {
               />
             </div>
             <div class="field field--sm">
-              <label class="field-label" for="f-prep">Prep (s)</label>
+              <label class="field-label" for="f-prep">Prep (Sec.)</label>
               <input
                 id="f-prep"
                 v-model.number="form.prepTime"
@@ -139,7 +141,7 @@ function handleSave() {
               />
             </div>
             <div class="field field--sm">
-              <label class="field-label" for="f-rest">Rest (s)</label>
+              <label class="field-label" for="f-rest">Rest (Sec.)</label>
               <input
                 id="f-rest"
                 v-model.number="form.restBetweenSets"
@@ -154,13 +156,19 @@ function handleSave() {
         <section class="form-section">
           <h3 class="form-section-label">Intervals</h3>
 
+          <div class="interval-head field-label" aria-hidden="true">
+            <span class="interval-head-label">Label</span>
+            <span class="interval-head-duration">Duration (Sec.)</span>
+            <span class="interval-head-spacer" />
+          </div>
+
           <TransitionGroup name="interval" tag="div" class="interval-list">
             <div v-for="interval in form.intervals" :key="interval._uid" class="interval-row">
               <input
                 v-model="interval.label"
                 class="field-input interval-label"
                 type="text"
-                placeholder="Label"
+                aria-label="Interval label"
                 autocomplete="off"
               />
               <input
@@ -168,20 +176,24 @@ function handleSave() {
                 class="field-input field-input--mono interval-duration"
                 type="number"
                 min="1"
-                placeholder="s"
+                aria-label="Duration in seconds"
               />
               <button
+                type="button"
                 class="interval-remove"
                 :disabled="form.intervals.length === 1"
                 @click="removeInterval(interval._uid)"
                 aria-label="Remove interval"
               >
-                ×
+                <IconTrash />
               </button>
             </div>
           </TransitionGroup>
 
-          <button class="btn-add-interval" @click="addInterval">+ Add interval</button>
+          <button type="button" class="btn-add-interval" @click="addInterval">
+            <IconPlus />
+            Add interval
+          </button>
         </section>
       </div>
 
@@ -220,15 +232,19 @@ function handleSave() {
   background: var(--bg-sheet);
   border: 1px solid var(--border-bright);
   border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.45);
 }
 
 @media (min-width: 640px) {
   .modal-sheet {
     border: 1px solid var(--border-bright);
+    border-radius: var(--radius-lg);
     max-height: 85vh;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -335,12 +351,15 @@ function handleSave() {
 .field-input {
   background: var(--bg-input);
   border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   color: var(--text);
   padding: 0.6rem 0.75rem;
   font-size: 0.9rem;
   font-family: inherit;
   outline: none;
-  transition: border-color 0.15s;
+  transition:
+    border-color 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out);
   width: 100%;
   -webkit-appearance: none;
 }
@@ -351,7 +370,7 @@ function handleSave() {
 
 .field-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .field-input--mono {
@@ -359,6 +378,28 @@ function handleSave() {
 }
 
 /* Interval list */
+.interval-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: -0.5rem;
+}
+
+.interval-head-label {
+  flex: 1;
+}
+
+.interval-head-duration {
+  width: 7.25rem;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.interval-head-spacer {
+  width: 2rem;
+  flex-shrink: 0;
+}
+
 .interval-list {
   display: flex;
   flex-direction: column;
@@ -376,16 +417,16 @@ function handleSave() {
 }
 
 .interval-duration {
-  width: 5rem;
+  width: 7.25rem;
   flex-shrink: 0;
   text-align: center;
 }
 
 .interval-remove {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--text-muted);
-  font-size: 1.1rem;
+  background: color-mix(in srgb, var(--accent-red) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-red) 28%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--accent-red);
   cursor: pointer;
   width: 2rem;
   height: 2rem;
@@ -394,23 +435,36 @@ function handleSave() {
   justify-content: center;
   flex-shrink: 0;
   transition:
-    color 0.18s ease-out,
-    border-color 0.18s ease-out,
-    transform 0.15s ease-out;
+    color 0.18s var(--ease-out),
+    background 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
   line-height: 1;
 }
 
+.interval-remove svg {
+  width: 13px;
+  height: 13px;
+}
+
 .interval-remove:hover:not(:disabled) {
-  color: var(--accent-red);
+  color: #fff;
+  background: var(--accent-red);
   border-color: var(--accent-red);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-red) 35%, transparent);
 }
 
 .interval-remove:disabled {
-  opacity: 0.2;
+  opacity: 0.25;
   cursor: not-allowed;
 }
 
 .btn-add-interval {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   background: transparent;
   border: 1px dashed var(--border-bright);
   color: var(--text-dim);
@@ -421,10 +475,16 @@ function handleSave() {
   cursor: pointer;
   width: 100%;
   transition:
-    border-color 0.18s ease-out,
-    color 0.18s ease-out,
-    transform 0.15s ease-out;
+    border-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
   text-align: center;
+}
+
+.btn-add-interval svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
 }
 
 .btn-add-interval:hover {
@@ -451,6 +511,7 @@ function handleSave() {
   text-transform: uppercase;
   cursor: pointer;
   border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   transition:
     background 0.18s ease-out,
     color 0.18s ease-out,
@@ -491,12 +552,43 @@ function handleSave() {
 /* Interval transition animations */
 .interval-enter-active,
 .interval-leave-active {
-  transition: all 0.2s ease;
+  transition: all 0.2s var(--ease-out);
 }
 
 .interval-enter-from,
 .interval-leave-to {
   opacity: 0;
   transform: translateY(-8px);
+}
+
+/* Modal transition */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.22s var(--ease-out);
+}
+
+.modal-enter-active .modal-sheet,
+.modal-leave-active .modal-sheet {
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.22s var(--ease-out);
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .modal-sheet,
+.modal-leave-to .modal-sheet {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+@media (min-width: 640px) {
+  .modal-enter-from .modal-sheet,
+  .modal-leave-to .modal-sheet {
+    transform: translateY(12px) scale(0.97);
+  }
 }
 </style>

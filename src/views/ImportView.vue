@@ -72,7 +72,12 @@ function cancelImport() {
         replace your {{ currentCount }} current timer{{ currentCount === 1 ? '' : 's' }}.
       </p>
       <ul class="preview-list">
-        <li v-for="(p, i) in incoming" :key="p.id" class="preview-item">
+        <li
+          v-for="(p, i) in incoming"
+          :key="p.id"
+          class="preview-item"
+          :style="{ '--stagger': `${Math.min(i, 8) * 35}ms` }"
+        >
           <span class="preview-index">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="preview-name">{{ p.name || 'Untitled' }}</span>
           <span class="preview-meta">
@@ -116,6 +121,18 @@ function cancelImport() {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  animation: state-in 0.35s var(--ease-out) both;
+}
+
+@keyframes state-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .state--preview {
@@ -149,9 +166,10 @@ function cancelImport() {
   padding: 0;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   max-height: 50vh;
   overflow-y: auto;
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
 .preview-item {
@@ -161,6 +179,24 @@ function cancelImport() {
   gap: 0.75rem;
   padding: 0.7rem 1rem;
   border-bottom: 1px solid var(--border);
+  transition: background 0.18s var(--ease-out);
+  animation: row-in 0.32s var(--ease-out) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.preview-item:hover {
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .preview-item:last-child {
@@ -239,7 +275,8 @@ function cancelImport() {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  animation: pop 0.35s ease-out;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 20%, transparent);
+  animation: pop 0.4s var(--ease-spring);
 }
 
 .success-icon svg {
@@ -276,14 +313,14 @@ function cancelImport() {
   font-weight: 700;
   letter-spacing: 0.07em;
   padding: 0.45rem 1.1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    color 0.18s ease-out,
-    border-color 0.18s ease-out,
-    background 0.18s ease-out,
-    box-shadow 0.18s ease-out,
-    transform 0.15s ease-out;
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    background 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    transform 0.15s var(--ease-out);
 }
 
 .back-btn:hover {
