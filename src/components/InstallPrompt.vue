@@ -13,7 +13,9 @@ const { showBanner, isIOS, install, dismiss } = usePwaInstall()
         <div class="install-text">
           <span class="install-title">Install app</span>
           <span v-if="isIOS" class="install-hint">
-            In Safari, tap Share (or ☰ → Share) → View More → Add to Home Screen.
+            In Safari, tap Share (or ☰ <span class="hint-arrow">→</span> Share)
+            <span class="hint-arrow">→</span> View More <span class="hint-arrow">→</span> Add to
+            Home Screen.
           </span>
           <span v-else class="install-hint">Use it offline, no browser needed.</span>
         </div>
@@ -76,6 +78,10 @@ const { showBanner, isIOS, install, dismiss } = usePwaInstall()
 .install-hint {
   font-size: 0.75rem;
   color: var(--text-dim);
+}
+
+.hint-arrow {
+  font-family: system-ui, sans-serif;
 }
 
 .install-actions {

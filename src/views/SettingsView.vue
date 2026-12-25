@@ -218,7 +218,9 @@ async function importFromClipboard() {
         </h2>
         <p v-if="pwaInstalled" class="card-desc">Timers is already installed on this device.</p>
         <p v-else-if="pwaIsIOS" class="card-desc">
-          In Safari, tap Share (or ☰ → Share) → View More → Add to Home Screen.
+          In Safari, tap Share (or ☰ <span class="hint-arrow">→</span> Share)
+          <span class="hint-arrow">→</span> View More <span class="hint-arrow">→</span> Add to Home
+          Screen.
         </p>
         <template v-else-if="pwaCanPrompt">
           <p class="card-desc">Install Timers on this device for quick access and offline use.</p>
@@ -690,6 +692,10 @@ async function importFromClipboard() {
 .card-desc strong {
   color: var(--text);
   font-weight: 600;
+}
+
+.hint-arrow {
+  font-family: system-ui, sans-serif;
 }
 
 .card-desc--muted {
