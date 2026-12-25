@@ -13,9 +13,9 @@ const { showBanner, isIOS, install, dismiss } = usePwaInstall()
         <div class="install-text">
           <span class="install-title">Install app</span>
           <span v-if="isIOS" class="install-hint">
-            Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>
+            In Safari, tap Share (or ☰ → Share) → View More → Add to Home Screen.
           </span>
-          <span v-else class="install-hint">Use it offline, no browser needed</span>
+          <span v-else class="install-hint">Use it offline, no browser needed.</span>
         </div>
       </div>
       <div class="install-actions">
@@ -76,9 +76,6 @@ const { showBanner, isIOS, install, dismiss } = usePwaInstall()
 .install-hint {
   font-size: 0.75rem;
   color: var(--text-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .install-actions {
@@ -113,18 +110,27 @@ const { showBanner, isIOS, install, dismiss } = usePwaInstall()
 }
 
 .btn-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
   background: transparent;
-  border: none;
-  color: var(--text-muted);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
   cursor: pointer;
-  font-size: 0.85rem;
-  padding: 0.25rem;
+  font-size: 0.95rem;
+  padding: 0;
   line-height: 1;
-  transition: color 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .btn-dismiss:hover {
-  color: var(--text-dim);
+  color: var(--text);
+  border-color: var(--text-dim);
 }
 
 .slide-up-enter-active,

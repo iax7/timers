@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0b21840f-0049-4c5e-a08e-1a6f51a0a7bd",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/iax/code/personal/timers/docs/arquitectura.architecture.json",
+  "output": "/home/iax/code/personal/timers/docs/arquitectura.html",
+  "specification": {
+    "sha256": "c922ecf80fbdea23b6c53e8d425530905e81c1bb91dddab387423c31d433fb2b",
+    "bytes": 6633
+  },
+  "artifact": {
+    "sha256": "825837a5596b52da9b05dca5674a825150fa4d79c34dfe44afda99f66ed86a6b",
+    "bytes": 960596
+  }
+}
