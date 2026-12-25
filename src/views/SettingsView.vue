@@ -218,7 +218,7 @@ async function importFromClipboard() {
         </h2>
         <p v-if="pwaInstalled" class="card-desc">Timers is already installed on this device.</p>
         <p v-else-if="pwaIsIOS" class="card-desc">
-          Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.
+          In Safari, tap Share (or ☰ → Share) → View More → Add to Home Screen.
         </p>
         <template v-else-if="pwaCanPrompt">
           <p class="card-desc">Install Timers on this device for quick access and offline use.</p>
@@ -437,16 +437,17 @@ async function importFromClipboard() {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 2.75rem;
   background: transparent;
   border: 1px solid var(--border-bright);
   border-radius: var(--radius-sm);
   color: var(--text-dim);
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   cursor: pointer;
-  padding: 0.4rem 0.85rem;
+  padding: 0.4rem 1rem;
   transition:
     background 0.18s var(--ease-out),
     border-color 0.18s var(--ease-out),
@@ -455,8 +456,8 @@ async function importFromClipboard() {
 }
 
 .back-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .back-btn:hover {

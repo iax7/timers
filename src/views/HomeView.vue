@@ -184,7 +184,7 @@ function handleSelect(id: string) {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  height: 2.25rem;
+  height: 2.75rem;
   background: var(--accent);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -203,8 +203,8 @@ function handleSelect(id: string) {
 }
 
 .header-btn svg {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
@@ -214,7 +214,7 @@ function handleSelect(id: string) {
 }
 
 .header-btn--ghost {
-  width: 2.25rem;
+  width: 2.75rem;
   background: transparent;
   border: 1px solid var(--border-bright);
   color: var(--text-dim);
@@ -222,8 +222,8 @@ function handleSelect(id: string) {
 }
 
 .header-btn--ghost svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .header-btn--ghost:hover {
